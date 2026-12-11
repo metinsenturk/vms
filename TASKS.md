@@ -15,6 +15,11 @@ The task system is intentionally split into two files:
 - Defines `$RECIPES`: recipe name -> ordered command array
 - Contains no orchestration control flow
 
+The `tailscale` alias targets the dedicated exit node and subnet router. Its
+first boot requires key staging before provisioning; see the
+[gateway guide](vms/tailscale-exit-01/README.md). The alias uses the normal
+Vagrant proxy mode and does not add a shared recipe.
+
 Example shape:
 
 ```powershell

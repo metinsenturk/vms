@@ -33,6 +33,10 @@ $VM_CONFIGS = @{
         Path = "$PSScriptRoot\vms\openfang-01"; 
         Desc = "OpenFANG CTF Target" 
     }
+    'tailscale' = @{
+        Path = "$PSScriptRoot\vms\tailscale-exit-01";
+        Desc = "Tailscale Exit Node & Subnet Router"
+    }
     'myubuntubox' = @{ 
         Path = "$PSScriptRoot\vms\my-ubuntu-box"; 
         Desc = "Personal Ubuntu VM" 

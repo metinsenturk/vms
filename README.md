@@ -24,7 +24,10 @@ Verify your setup:
 | `docker` | `vms/docker-server-01` | Docker Container Host |
 | `base` | `vms/base-server-01` | Base Server Template |
 | `openfang` | `vms/openfang-01` | OpenFANG CTF Target |
+| `tailscale` | `vms/tailscale-exit-01` | Tailscale exit node and subnet router |
 | `myubuntubox` | `vms/my-ubuntu-box` | Personal Ubuntu VM |
+
+For initial enrollment and route approval, see the [Tailscale gateway guide](vms/tailscale-exit-01/README.md).
 
 ## Usage
 

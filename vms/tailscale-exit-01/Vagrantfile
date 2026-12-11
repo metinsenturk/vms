@@ -1,0 +1,29 @@
+Vagrant.configure("2") do |config|
+  config.vm.define "tailscale-exit-01" do |vm|
+    vm.vm.box = "generic/ubuntu2204"
+    vm.vm.hostname = "tailscale-exit-01"
+
+    vm.vm.network "public_network", bridge: "External Virtual Switch"
+
+    vm.vm.provider "hyperv" do |hyperv|
+      hyperv.vmname = "tailscale-exit-01"
+      hyperv.cpus = 2
+      hyperv.memory = 2048
+      hyperv.maxmemory = 2048
+      hyperv.auto_start_action = "StartIfRunning"
+      hyperv.auto_stop_action = "ShutDown"
+      hyperv.linked_clone = false
+      hyperv.mac = "00155DAB0003"
+    end
+
+    vm.vm.provision "install-tailscale",
+      type: "shell",
+      path: "scripts/install-tailscale.sh",
+      run: "once"
+
+    vm.vm.provision "configure-tailscale",
+      type: "shell",
+      path: "scripts/configure-tailscale.sh",
+      run: "once"
+  end
+end
